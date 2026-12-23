@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103b2d">
+  <meta name="description" content="Oriental Kitchen Reservation App">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Oriental Kitchen Reservation</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      color: #18352b;
+    }
+    header {
+      background: #103b2d;
+      color: white;
+      padding: 28px 18px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 25px; }
+    header p { margin: 9px 0 0; font-size: 15px; }
+    main {
+      max-width: 480px;
+      margin: 28px auto;
+      padding: 18px;
+    }
+    .panel {
+      background: white;
+      padding: 25px 20px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px #00000012;
+    }
+    h2 { text-align: center; margin-top: 0; }
+    label {
+      display: block;
+      margin: 22px 0 9px;
+      font-size: 17px;
+      font-weight: bold;
+    }
+    select, input, button {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 10px;
+      font-size: 18px;
+    }
+    select, input {
+      border: 1px solid #cbd5cf;
+      padding: 12px;
+      background: white;
+    }
+    button {
+      margin-top: 22px;
+      border: 0;
+      background: #103b2d;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .note {
+      text-align: center;
+      color: #68766e;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #68766e;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>ORIENTAL KITCHEN</h1>
+    <p>Reservation Management System</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Staff Login</h2>
+
+      <label for="staff">आफ्नो नाम छान्नुहोस्</label>
+      <select id="staff">
+        <option value="">नाम छान्नुहोस्</option>
+        <option>Jeshika Sunuwar</option>
+        <option>Ganesh Sunuwar</option>
+        <option>Biswo sir</option>
+        <option>Harka Sunuwar</option>
+      </select>
+
+      <label for="pin">४ अङ्कको PIN राख्नुहोस्</label>
+      <input
+        id="pin"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+      >
+
+      <button id="loginBtn" type="button">LOGIN</button>
+
+      <p class="note">
+        अधिकृत कर्मचारीका लागि मात्र
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Oriental Kitchen · Baluwatar, Kathmandu
+  </footer>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.error("Service Worker:", error));
+      });
+    }
+  </script>
+</body>
+</html>
